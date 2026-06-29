@@ -1,1 +1,1 @@
-Welcome to the Lomka wiki!
+This is Wiki of Lomka mod.
