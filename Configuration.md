@@ -25,7 +25,7 @@ Rules:
 - Deleting the file restores the all-enabled default on next launch.
 
 **Warning:** disabling patches reduces performance and may change behavior. The
-`accessor.*` entries are internal access bridges used by other Lomka mixins — keep
+`accessor.*` entries are internal access bridges used by other Lomka mixins keep
 them enabled.
 
 ## Versions
@@ -35,7 +35,7 @@ Supported game versions: **1.20.1 · 1.21–1.21.1 · 1.21.4 · 1.21.6–1.21.8 
 In the tables below, **Versions** shows which builds contain the patch: `all` means
 every supported version, `1.21.6+` means that version and newer, and ranges like
 `1.21.6–1.21.11` are inclusive over the supported list above. A key outside your game
-version simply does not exist in your jar — the config loader ignores it with an
+version simply does not exist in your jar the config loader ignores it with an
 `unknown key` log line. Nothing breaks.
 
 ## Audio
@@ -96,7 +96,7 @@ version simply does not exist in your jar — the config loader ignores it with 
 | `net.minecraft.client.renderer.MixinItemInHandRenderer` | Reuses one render state per hand slot instead of allocating every frame | 1.21.11+ |
 | `net.minecraft.client.renderer.MixinLightmap` | Zero-allocation direct UBO writing for lightmap updates | 26.1+ |
 | `net.minecraft.client.renderer.MixinLightmapRenderStateExtractor` | Cached vectors avoid per-frame allocations in lightmap state extraction | 26.1+ |
-| `net.minecraft.client.renderer.MixinLightTexture` | Zero-allocation lightmap texture updates | all, but not in 1.20.4 |
+| `net.minecraft.client.renderer.MixinLightTexture` | Zero-allocation lightmap texture updates | all, but not in 1.21.4 |
 | `net.minecraft.client.renderer.texture.MixinTextureAtlas` | Frees sprite pixel data right after atlas upload | 1.21.6+ |
 | `net.minecraft.client.MixinMinecraft` | Removes `Thread.yield()` from the frame loop | 1.20.1–1.21.11 |
 | `net.minecraft.client.MixinCamera` | Vector-based camera math without temporary allocations | 1.20.1–1.21.11 |
