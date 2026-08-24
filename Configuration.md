@@ -149,5 +149,4 @@ version simply does not exist in your jar the config loader ignores it with an
 
 | Key | Description | Versions |
 |---|---|---|
-| `accessor.InvokerBlockBehaviour` | Internal access bridge used by other Lomka mixins | all |
-| `accessor.InvokerLevel` | Internal access bridge used by other Lomka mixins | all |
+| `accessor.InvokerBlockBehaviour` | Internal access bridge used by MixinBlockStateBase | all |
