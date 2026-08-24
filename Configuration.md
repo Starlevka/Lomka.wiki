@@ -30,11 +30,11 @@ them enabled.
 
 ## Versions
 
-Supported game versions: **1.20.1 · 1.21–1.21.1 · 1.21.4 · 1.21.6–1.21.8 · 1.21.9–1.21.10 · 1.21.11 · 26.1–26.1.2 · 26.2**
+Supported game versions: **1.20.1 · 1.21-1.21.1 · 1.21.4 · 1.21.6-1.21.8 · 1.21.9-1.21.10 · 1.21.11 · 26.1-26.1.2 · 26.2**
 
 In the tables below, **Versions** shows which builds contain the patch: `all` means
 every supported version, `1.21.6+` means that version and newer, and ranges like
-`1.21.6–1.21.11` are inclusive over the supported list above. A key outside your game
+`1.21.6-1.21.11` are inclusive over the supported list above. A key outside your game
 version simply does not exist in your jar the config loader ignores it with an
 `unknown key` log line. Nothing breaks.
 
@@ -52,7 +52,7 @@ version simply does not exist in your jar the config loader ignores it with an
 
 | Key | Description | Versions |
 |---|---|---|
-| `com.mojang.blaze3d.buffers.MixinGpuBuffer` | Caches the full-buffer slice instead of allocating per call | 1.21.6–26.1 |
+| `com.mojang.blaze3d.buffers.MixinGpuBuffer` | Caches the full-buffer slice instead of allocating per call | 1.21.6-26.1 |
 | `com.mojang.blaze3d.buffers.MixinStd140Builder` | Bitwise std140 alignment and absolute writes when building uniform blocks | 1.21.6+ |
 | `com.mojang.blaze3d.buffers.MixinStd140SizeCalculator` | Bitwise std140 alignment for uniform size math | 1.21.6+ |
 | `com.mojang.blaze3d.opengl.MixinGlProgram` | Flat uniform-location table for faster per-draw uniform lookup | 1.21.6+ |
@@ -61,12 +61,12 @@ version simply does not exist in your jar the config loader ignores it with an
 | `com.mojang.blaze3d.platform.MixinLighting` | Caches light UBO slices; skips unchanged GPU uploads | 1.21.6+ |
 | `com.mojang.blaze3d.systems.MixinAutoStorageIndexBuffer` | Grows the shared index buffer x4 with a warm start; fewer mid-frame stalls | all |
 | `com.mojang.blaze3d.vertex.MixinPoseStack` | Pooled matrix-stack push/pop and sparse rotate updates | all |
-| `com.mojang.blaze3d.vertex.MixinPose` | Scratch matrix reuse in mulPose for display entities | 1.21.6–1.21.11 |
+| `com.mojang.blaze3d.vertex.MixinPose` | Scratch matrix reuse in mulPose for display entities | 1.21.6-1.21.11 |
 | `com.mojang.blaze3d.vertex.MixinBufferBuilder` | Fast ARGB-to-ABGR conversion while feeding vertices | 1.21+ |
 | `com.mojang.blaze3d.vertex.MixinVertexConsumer` | Affine fast path for applying pose matrices to vertices | 1.21+ |
-| `com.mojang.blaze3d.vertex.MixinVertexFormat` | Reuses precomputed mask/offset arrays on the hot path | 1.21–26.1 |
-| `com.mojang.blaze3d.vertex.MixinMultiple` | Direct indexed loops for multi-consumer fan-out instead of per-vertex lambdas | 1.20.1–26.1 |
-| `com.mojang.blaze3d.vertex.MixinVertexBuffer` | Caches the GL primitive mode per buffer | 1.20.1–1.21.4 |
+| `com.mojang.blaze3d.vertex.MixinVertexFormat` | Reuses precomputed mask/offset arrays on the hot path | 1.21-26.1 |
+| `com.mojang.blaze3d.vertex.MixinMultiple` | Direct indexed loops for multi-consumer fan-out instead of per-vertex lambdas | 1.20.1-26.1 |
+| `com.mojang.blaze3d.vertex.MixinVertexBuffer` | Caches the GL primitive mode per buffer | 1.20.1-1.21.4 |
 | `com.mojang.blaze3d.vertex.MixinVertexFormatElement` | Precomputed hashCode for format map lookups | 1.20.1 |
 | `com.mojang.blaze3d.vulkan.MixinDirect` | Persistent mapping for host-visible Vulkan buffers | 26.2 |
 
@@ -91,17 +91,17 @@ version simply does not exist in your jar the config loader ignores it with an
 
 | Key | Description | Versions |
 |---|---|---|
-| `net.minecraft.client.multiplayer.MixinClientLevel` | Caches entity-type names used by the tick profiler | 1.20.1–1.21.11 |
+| `net.minecraft.client.multiplayer.MixinClientLevel` | Caches entity-type names used by the tick profiler | 1.20.1-1.21.11 |
 | `net.minecraft.client.renderer.culling.MixinFrustum` | Branchless floor/ceil in frustum setup | all |
 | `net.minecraft.client.renderer.MixinDynamicUniformStorage` | Caches ring-buffer getter and reuses uniform slice records | 1.21.6+ |
-| `net.minecraft.client.renderer.MixinGameRenderer` | Reuses the camera render-state quaternion instead of per-frame allocation | 1.21.9–1.21.11 |
+| `net.minecraft.client.renderer.MixinGameRenderer` | Reuses the camera render-state quaternion instead of per-frame allocation | 1.21.9-1.21.11 |
 | `net.minecraft.client.renderer.MixinItemInHandRenderer` | Reuses one render state per hand slot instead of allocating every frame | 1.21.11+ |
 | `net.minecraft.client.renderer.MixinLightmap` | Zero-allocation direct UBO writing for lightmap updates | 26.1+ |
 | `net.minecraft.client.renderer.MixinLightmapRenderStateExtractor` | Cached vectors avoid per-frame allocations in lightmap state extraction | 26.1+ |
 | `net.minecraft.client.renderer.MixinLightTexture` | Zero-allocation lightmap texture updates | all, but not in 1.21.4 |
 | `net.minecraft.client.renderer.texture.MixinTextureAtlas` | Frees sprite pixel data right after atlas upload | 1.21.6+ |
-| `net.minecraft.client.MixinMinecraft` | Removes `Thread.yield()` from the frame loop | 1.20.1–1.21.11 |
-| `net.minecraft.client.MixinCamera` | Vector-based camera math without temporary allocations | 1.20.1–1.21.11 |
+| `net.minecraft.client.MixinMinecraft` | Removes `Thread.yield()` from the frame loop | 1.20.1-1.21.11 |
+| `net.minecraft.client.MixinCamera` | Vector-based camera math without temporary allocations | 1.20.1-1.21.11 |
 
 ## World logic mixins
 
@@ -118,7 +118,7 @@ version simply does not exist in your jar the config loader ignores it with an
 | `net.minecraft.world.level.lighting.MixinLeveledPriorityQueue` | Packs light queue entries into SpatialLongSet | all |
 | `net.minecraft.world.level.lighting.MixinLayerLightSectionStorage` | Single reusable consumer instead of per-block lambda allocation | all |
 | `net.minecraft.world.level.chunk.status.MixinChunkStatus` | Caches per-status progression lists | 1.21+ |
-| `net.minecraft.world.level.MixinLevel` | Internal bridge exposing `Level#getProfiler` to the ClientLevel mixin on pre-1.21.4, keep enabled | 1.20.1–1.21 |
+| `net.minecraft.world.level.MixinLevel` | Internal bridge exposing `Level#getProfiler` to the ClientLevel mixin on pre-1.21.4, keep enabled | 1.20.1-1.21 |
 
 ## Network mixins
 
