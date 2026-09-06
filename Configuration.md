@@ -17,6 +17,9 @@ Rules:
 
 - **Missing keys always mean enabled.** You only need entries for patches you want to
   turn OFF. New mixins added by an update work automatically without editing the file.
+- Key names are flexible: the fully qualified mixin name, the name without the
+  `lomka.starl.mixins.` prefix, or just the simple class name (`MixinCursor3D`) all
+  resolve to the same patch.
 - Only `true` / `1` enable. Anything else (including typos like `flase`) disables the
   patch; non-boolean garbage is reported in the log.
 - Keys that do not exist in your installed build are ignored and reported as unknown.
@@ -31,6 +34,14 @@ them enabled.
 ## Versions
 
 Supported game versions: **1.20.1 · 1.21-1.21.1 · 1.21.4 · 1.21.6-1.21.8 · 1.21.9-1.21.10 · 1.21.11 · 26.1-26.1.2 · 26.2**
+
+## Shared helpers
+
+Only two helpers live outside mixins in `lomka.starl.utils`; since 0.5.x the former
+pure-math/LUT classes (MthCalcs, ColorCalcs, WorldCalcs, VertexMaths, ColorsCache,
+ClockWiseCache) were inlined directly into the mixins that used them:
+- `cache/GlStateCache` — GL state dedup, shared by `MixinGlStateManager`, reset by `MixinWindow` on resize
+- `math/AxisPoseRotate` — PoseStack scratch math for `MixinPoseStack` / `MixinPose`
 
 In the tables below, **Versions** shows which builds contain the patch: `all` means
 every supported version, `1.21.6+` means that version and newer, and ranges like
@@ -56,15 +67,16 @@ version simply does not exist in your jar the config loader ignores it with an
 | `com.mojang.blaze3d.buffers.MixinStd140Builder` | Bitwise std140 alignment and absolute writes when building uniform blocks | 1.21.6+ |
 | `com.mojang.blaze3d.buffers.MixinStd140SizeCalculator` | Bitwise std140 alignment for uniform size math | 1.21.6+ |
 | `com.mojang.blaze3d.opengl.MixinGlProgram` | Flat uniform-location table for faster per-draw uniform lookup | 1.21.6+ |
-| `com.mojang.blaze3d.opengl.MixinGlStateManager` | Skips redundant viewport/scissor/polygonMode driver calls | 1.21.6+ |
+| `com.mojang.blaze3d.opengl.MixinGlStateManager` | Skips redundant viewport/scissor/polygonMode driver calls via `cache/GlStateCache` | all |
 | `com.mojang.blaze3d.pipeline.MixinRenderTarget` | Hardware blit-to-screen present instead of the blit-shader quad; zero allocations, no mid-frame program switch | <1.21.4 |
-| `com.mojang.blaze3d.platform.MixinWindow` | Invalidates the GL state cache on window/framebuffer resize | 1.21.6+ |
+| `com.mojang.blaze3d.platform.MixinWindow` | Invalidates `cache/GlStateCache` on window/framebuffer resize | all |
 | `com.mojang.blaze3d.platform.MixinLighting` | Caches light UBO slices; skips unchanged GPU uploads | 1.21.6+ |
 | `com.mojang.blaze3d.systems.MixinAutoStorageIndexBuffer` | Grows the shared index buffer x4 with a warm start; fewer mid-frame stalls | all |
-| `com.mojang.blaze3d.vertex.MixinPoseStack` | Pooled matrix-stack push/pop and sparse rotate updates | all |
-| `com.mojang.blaze3d.vertex.MixinPose` | Scratch matrix reuse in mulPose for display entities | 1.21.6-1.21.11 |
-| `com.mojang.blaze3d.vertex.MixinBufferBuilder` | Fast ARGB-to-ABGR conversion while feeding vertices | 1.21+ |
-| `com.mojang.blaze3d.vertex.MixinVertexConsumer` | Affine fast path for applying pose matrices to vertices | 1.21+ |
+| `com.mojang.blaze3d.vertex.MixinPoseStack` | Pooled matrix-stack push/pop and sparse rotate via `math/AxisPoseRotate` | all |
+| `com.mojang.blaze3d.vertex.MixinPose` | Scratch matrix reuse in mulPose for display entities | 1.21-1.21.11 |
+| `com.mojang.blaze3d.vertex.MixinBufferBuilder` | Fast ARGB-to-ABGR color packing while feeding vertices | 1.21+ |
+| `com.mojang.blaze3d.vertex.MixinByteBufferBuilder` | Inlined `reserve` fast path and 8 MB growth steps for mesh building buffers (low priority, stays compatible with VulkanMod) | 1.21+ |
+| `com.mojang.blaze3d.vertex.MixinVertexConsumer` | Affine fast path with fma transforms for pose application | 1.21+ |
 | `com.mojang.blaze3d.vertex.MixinVertexFormat` | Reuses precomputed mask/offset arrays on the hot path | 1.21-26.1 |
 | `com.mojang.blaze3d.vertex.MixinMultiple` | Direct indexed loops for multi-consumer fan-out instead of per-vertex lambdas | 1.20.1-26.1 |
 | `com.mojang.blaze3d.vertex.MixinVertexBuffer` | Caches the GL primitive mode per buffer | 1.20.1-1.21.4 |
@@ -93,13 +105,13 @@ version simply does not exist in your jar the config loader ignores it with an
 | Key | Description | Versions |
 |---|---|---|
 | `net.minecraft.client.multiplayer.MixinClientLevel` | Caches entity-type names used by the tick profiler | 1.20.1-1.21.11 |
-| `net.minecraft.client.renderer.culling.MixinFrustum` | Branchless floor/ceil in frustum setup | all |
+| `net.minecraft.client.renderer.culling.MixinFrustum` | Branchless integer floor/ceil in frustum setup | all |
 | `net.minecraft.client.renderer.MixinDynamicUniformStorage` | Caches ring-buffer getter and reuses uniform slice records | 1.21.6+ |
 | `net.minecraft.client.renderer.MixinGameRenderer` | Reuses the camera render-state quaternion instead of per-frame allocation | 1.21.9-1.21.11 |
 | `net.minecraft.client.renderer.MixinItemInHandRenderer` | Reuses one render state per hand slot instead of allocating every frame | 1.21.11+ |
 | `net.minecraft.client.renderer.MixinLightmap` | Zero-allocation direct UBO writing for lightmap updates | 26.1+ |
 | `net.minecraft.client.renderer.MixinLightmapRenderStateExtractor` | Cached vectors avoid per-frame allocations in lightmap state extraction | 26.1+ |
-| `net.minecraft.client.renderer.MixinLightTexture` | Zero-allocation lightmap texture updates | all, but not in 1.21.4 |
+| `net.minecraft.client.renderer.MixinLightTexture` | Zero-allocation lightmap texture updates | 1.20.1-1.21 · 1.21.6-1.21.11 |
 | `net.minecraft.client.renderer.texture.MixinTextureAtlas` | Frees sprite pixel data right after atlas upload | 1.21.6+ |
 | `net.minecraft.client.MixinMinecraft` | Removes `Thread.yield()` from the frame loop | 1.20.1-1.21.11 |
 | `net.minecraft.client.MixinCamera` | Vector-based camera math without temporary allocations | 1.20.1-1.21.11 |
@@ -111,15 +123,19 @@ version simply does not exist in your jar the config loader ignores it with an
 | `net.minecraft.core.MixinCursor3D` | Incremental voxel stepping instead of div/mod in AABB scans | all |
 | `net.minecraft.core.MixinDirect` | Linear scan for tiny holder sets instead of building a Set | all |
 | `net.minecraft.core.MixinSectionPos` | Cheaper packed section-pos math and allocation-free stream traversal | all |
-| `net.minecraft.stats.MixinStatType` | Lambda-free stat registration and lookups | all |
+| `net.minecraft.core.MixinVec3i` | Raw-Vec3i `get(Axis)` via enum switch and int-exact `distManhattan` | all |
+| `net.minecraft.core.MixinDirection` | Direction rotation via an inlined flat LUT instead of nested enum-switch; branch-free `getApproximateNearest` on 1.21.4+ | all |
+| `net.minecraft.core.MixinBlockPos` | Incremental stepped counters in `betweenClosed` instead of div/mod per block; byte-identical X→Y→Z order | all |
 | `net.minecraft.world.level.block.state.MixinBlockStateBase` | Returns cached collision shapes, bypassing virtual dispatch | all |
 | `net.minecraft.world.level.block.state.MixinBlockStateBaseCache` | Long-keyed state cache without int-shift overflow | all |
-| `net.minecraft.world.level.chunk.MixinDataLayer` | Flattens the light-data delegation chain to one call | all |
-| `net.minecraft.world.phys.shapes.MixinBitSetDiscreteVoxelShape` | Reusable index lists in shape merge loops | all |
+| `net.minecraft.world.level.chunk.status.MixinChunkStatus` | Caches per-status progression lists | 1.21+ |
+| `net.minecraft.world.level.chunk.MixinDataLayer` | Flattens light-data delegation to a single nibble call | all |
+| `net.minecraft.world.level.levelgen.MixinLegacyRandomSource` | Plain-field RNG draw instead of a CAS per call; seed installation keeps the vanilla thread guard. Concurrent misuse of `next` no longer throws. | all |
+| `net.minecraft.world.phys.shapes.MixinBitSetDiscreteVoxelShape` | Reusable index lists in shape merge loops; `join` accumulates contiguous bit runs into bulk `BitSet.set(from, to)` writes | all |
+| `net.minecraft.world.phys.shapes.MixinVoxelShape` | Caches the computed AABB list so raycasts (crosshair `clip()` runs every frame) stop allocating per call | all |
+| `net.minecraft.world.phys.MixinAABB` | Allocation-free `clip` paths: no `double[1]` box, no per-iteration `AABB.move` in the `Iterable` variant | all |
 | `net.minecraft.world.level.lighting.MixinLeveledPriorityQueue` | Packs light queue entries into SpatialLongSet | all |
 | `net.minecraft.world.level.lighting.MixinLayerLightSectionStorage` | Single reusable consumer instead of per-block lambda allocation | all |
-| `net.minecraft.world.level.chunk.status.MixinChunkStatus` | Caches per-status progression lists | 1.21+ |
-| `net.minecraft.world.level.MixinLevel` | Internal bridge exposing `Level#getProfiler` to the ClientLevel mixin on pre-1.21.4, keep enabled | 1.20.1-1.21 |
 
 ## Network mixins
 
@@ -141,11 +157,12 @@ version simply does not exist in your jar the config loader ignores it with an
 
 | Key | Description | Versions |
 |---|---|---|
-| `net.minecraft.util.thread.MixinBlockableEventLoop` | No captured-lambda allocation on async task submission | all |
+| `net.minecraft.util.thread.MixinBlockableEventLoop` | No captured-lambda allocation on async task submission (`main` - all environments) | all |
 | `net.minecraft.util.MixinLightCoordsUtil` | Early-out for zero-emission light coordinates | 26.1+ |
 | `net.minecraft.util.MixinByIdMap` | Leaner sparse/continuous id maps | all |
 | `net.minecraft.util.MixinMth` | numberOfLeadingZeros-based ceillog2 and similar math shortcuts | all |
-| `net.minecraft.util.MixinARGB` | LUT lookup instead of float division in color helpers | all |
+| `net.minecraft.util.MixinARGB` | Flat LUT lookup instead of float division in color helpers | all |
+| `net.minecraft.util.MixinUtil` | Cached OS/arch detection, array-backed shuffles, allocation-free URI scheme checks and single-step codepoint offsets | all |
 | `net.minecraft.util.MixinArrayListDeque` | Power-of-two deque indexing without modulo | 1.21+ |
 
 ## Accessor mixin
