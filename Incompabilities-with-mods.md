@@ -13,3 +13,6 @@ Async Particles (only Lomka 0.5.2+)
 
 Async (only Lomka 0.5.2+)
 - `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` **(required for multithreading compability)**
+
+ImmediatelyFast (only Lomka 0.5.5)
+- `net.minecraft.client.gui.MixinStringRenderOutput=false`
