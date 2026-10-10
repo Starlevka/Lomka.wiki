@@ -30,5 +30,5 @@ Audio Improvements
 - `com.mojang.blaze3d.audio.MixinChannel=false` (only Lomka 0.6.0)
 
 Snow! Real Magic!
-- `???` (only Lomka 0.6.0)
+- `net.minecraft.client.MixinCamera=false` (only Lomka 0.6.0)
 
