@@ -1,3 +1,11 @@
+# Will not be fixed
+### Async Particles
+- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` (Lomka 0.6.0+, optional)
+
+### Async
+- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` **(Lomka 0.6.0+, required for multithreading compability)**
+
+# Had incompability
 Create Fly (only Lomka 0.3.0)
 
 Player Animation Library (only Lomka 0.3.2)
@@ -8,24 +16,19 @@ LamdDynamicLights (only Lomka 0.5.0)
 
 Axiom (only Lomka 0.3.2-0.5.2)
 
-ImmediatelyFast (only Lomka 0.5.5)
-- `net.minecraft.client.gui.MixinStringRenderOutput=false`
+# Might be fixed
+ImmediatelyFast
+- `net.minecraft.client.gui.MixinStringRenderOutput=false` (only Lomka 0.5.5)
 
-**Async Particles** (only Lomka 0.6.0+)
-- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` (optional)
+Create
+- `net.minecraft.world.level.block.state.MixinBlockStateBase=false` (only Lomka 0.6.0)
 
-**Async** (only Lomka 0.6.0+)
-- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` **(required for multithreading compability)**
+Palladium
+- `net.minecraft.world.phys.shapes.MixinBitSetDiscreteVoxelShape=false` (only Lomka 0.6.0)
 
-Create (only Lomka 0.6.0)
-- `net.minecraft.world.level.block.state.MixinBlockStateBase=false`
+Audio Improvements
+- `com.mojang.blaze3d.audio.MixinChannel=false` (only Lomka 0.6.0)
 
-Palladium (only Lomka 0.6.0)
-- `net.minecraft.world.phys.shapes.MixinBitSetDiscreteVoxelShape=false`
-
-Audio Improvements (only Lomka 0.6.0)
-- `com.mojang.blaze3d.audio.MixinChannel=false`
-
-Snow! Real Magic! (only Lomka 0.6.0/0.7.0)
-- `???`
+Snow! Real Magic!
+- `???` (only Lomka 0.6.0)
 
