@@ -32,3 +32,5 @@ Audio Improvements
 Snow! Real Magic!
 - `net.minecraft.client.MixinCamera=false` (only Lomka 0.6.0)
 
+Twilight Spark's Delight
+- `net.minecraft.client.MixinCamera=false` (only Lomka 0.6.0-0.7.0)
