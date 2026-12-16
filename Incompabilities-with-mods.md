@@ -1,9 +1,12 @@
 # Will not be fixed
 ### Async Particles
-- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` (Lomka 0.6.0+, optional)
+- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` (Lomka 0.6.0-0.7.0, optional)
 
 ### Async
-- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` **(Lomka 0.6.0+, required for multithreading compability)**
+- `net.minecraft.world.level.levelgen.MixinLegacyRandomSource=false` **(Lomka 0.6.0-0.7.0, required for multithreading compability)**
+
+### ForgeRust
+- Not gonna to be fixed
 
 # Had incompability
 Create Fly (only Lomka 0.3.0)
